@@ -1,226 +1,492 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ianpdgs — index</title>
+<title>ianpdgs — Projects</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --bg: #15171b;
-    --bg-raised: #1b1e23;
-    --line: #2b2e34;
-    --text: #ece8e0;
-    --text-dim: #8f939c;
-    --accent: #5fb3ab;
-    --accent-dim: #3d5f5c;
-    --amber: #d9a441;
-  }
+:root {
+    --bg: #0c0e12;
+    --card: #151920;
+    --line: #252b34;
+    --text: #f4f5f7;
+    --muted: #929ba9;
+    --accent: #8b9cff;
+    --accent2: #58dfc1;
+}
 
-  * { box-sizing: border-box; }
-
-  html, body {
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  }
-
-  body {
+    font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    top: -250px;
+    right: -180px;
+    background: radial-gradient(
+        circle,
+        rgba(105, 125, 255, .13),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    bottom: -300px;
+    left: -180px;
+    background: radial-gradient(
+        circle,
+        rgba(65, 220, 190, .09),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px 25px;
     display: flex;
-    flex-direction: column;
-  }
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
 
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 5rem 1.5rem 3rem;
-  }
+.logo {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
 
-  header {
-    margin-bottom: 3rem;
-  }
-
-  .path {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
+.logo span {
     color: var(--accent);
-    letter-spacing: 0.02em;
-  }
+}
 
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: clamp(2.1rem, 5vw, 2.75rem);
-    line-height: 1.15;
-    margin: 0.6rem 0 0.75rem;
-  }
+.nav-right {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
 
-  header p {
-    color: var(--text-dim);
-    font-size: 0.98rem;
-    max-width: 46ch;
-    line-height: 1.6;
-    margin: 0;
-  }
+/* MAIN */
 
-  ul.index {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-  }
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 85px 25px 70px;
+}
 
-  ul.index li {
-    border-bottom: 1px solid var(--line);
-  }
+/* HERO */
 
-  ul.index a {
+.hero {
+    margin-bottom: 75px;
+    animation: appear .8s ease both;
+}
+
+.eyebrow {
     display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 1.1rem 0.25rem;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 12px var(--accent2);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    max-width: 800px;
+}
+
+h1 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 530px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.hero-bottom {
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+}
+
+.hero-bottom span {
+    color: var(--text);
+}
+
+/* SECTION HEADER */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.project-count {
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+/* PROJECT GRID */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.project-card {
+    position: relative;
+    display: block;
     text-decoration: none;
     color: var(--text);
-    transition: padding-left 0.15s ease, color 0.15s ease;
-  }
+    background: linear-gradient(
+        145deg,
+        #181d26,
+        #12161c
+    );
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 25px;
+    min-height: 170px;
+    overflow: hidden;
+    transition: .3s ease;
+    animation: appear .7s ease both;
+}
 
-  ul.index a:hover,
-  ul.index a:focus-visible {
-    padding-left: 0.5rem;
-    color: var(--accent);
-  }
+.project-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    right: -80px;
+    bottom: -100px;
+    background: var(--accent);
+    filter: blur(65px);
+    opacity: 0;
+    transition: .3s ease;
+}
 
-  ul.index a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139,156,255,.6);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
 
-  .name {
-    font-family: 'Fraunces', serif;
+.project-card:hover::after {
+    opacity: .25;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.number {
+    color: #727c8c;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+}
+
+.arrow {
+    color: var(--muted);
     font-size: 1.15rem;
-    font-weight: 500;
-    flex: 0 0 auto;
-  }
+    transition: .3s;
+}
 
-  .desc {
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    flex: 1;
-  }
+.project-card:hover .arrow {
+    color: var(--accent2);
+    transform: translate(4px,-4px);
+}
 
-  .goto {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    white-space: nowrap;
-  }
+.project-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
 
-  ul.index a:hover .goto,
-  ul.index a:focus-visible .goto {
-    color: var(--amber);
-  }
+.project-card p {
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
 
-  footer {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1.5rem 1.5rem 2.5rem;
-    color: var(--text-dim);
-    font-size: 0.78rem;
-    font-family: 'IBM Plex Mono', monospace;
-  }
+/* FOOTER */
 
-  @media (max-width: 560px) {
-    .desc { display: none; }
-    ul.index a { justify-content: space-between; }
-  }
+footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    ul.index a { transition: none; }
-  }
+footer span {
+    color: var(--accent);
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    main {
+        padding-top: 60px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero {
+        margin-bottom: 55px;
+    }
+
+    .project-card {
+        min-height: 150px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 </head>
+
 <body>
-  <main>
-    <header>
-      <div class="path">/</div>
-      <h1>Projects, all in one place</h1>
-      <p>A directory of everything deployed under this site. Pick a folder to open it.</p>
-    </header>
 
-    <ul class="index">
-      <li>
-        <a href="cy/">
-          <span class="name">Cy</span>
-          <span class="desc">App with home, login, and admin pages</span>
-          <span class="goto">/cy/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="e-commerce/">
-          <span class="name">E-commerce</span>
-          <span class="desc">Online store project</span>
-          <span class="goto">/e-commerce/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="milktea%20shop/">
-          <span class="name">Milktea Shop</span>
-          <span class="desc">Shop front for a milk tea business</span>
-          <span class="goto">/milktea shop/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="mountains/">
-          <span class="name">Mountains</span>
-          <span class="desc">Mountains site</span>
-          <span class="goto">/mountains/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="patient%20tracker/">
-          <span class="name">Patient Tracker</span>
-          <span class="desc">Tracker for patient records</span>
-          <span class="goto">/patient tracker/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="profit/">
-          <span class="name">Profit</span>
-          <span class="desc">Profit tracking tool</span>
-          <span class="goto">/profit/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="animated%20gallery/">
-          <span class="name">Animated Gallery</span>
-          <span class="desc">Animated image gallery</span>
-          <span class="goto">/animated gallery/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="proj%20portfolio/">
-          <span class="name">Proj Portfolio</span>
-          <span class="desc">Portfolio site</span>
-          <span class="goto">/proj portfolio/ →</span>
-        </a>
-      </li>
-      <li>
-        <a href="resume/">
-          <span class="name">Resume</span>
-          <span class="desc">Resume site</span>
-          <span class="goto">/resume/ →</span>
-        </a>
-      </li>
-    </ul>
-  </main>
+<nav>
+    <div class="logo">ianpdgs<span>.</span></div>
+    <div class="nav-right">PERSONAL PROJECT DIRECTORY</div>
+</nav>
 
-  <footer>ianpdgs.netlify.app</footer>
+<main>
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            <span class="dot"></span>
+            DIGITAL SPACE / 2026
+        </div>
+
+        <h1>
+            A collection of<br>
+            things I've <span>built.</span>
+        </h1>
+
+        <p class="hero-description">
+            Welcome to my personal project space.
+            A collection of websites, applications,
+            experiments, and creative work — all
+            gathered in one place.
+        </p>
+
+        <div class="hero-bottom">
+            <span>09</span> PROJECTS
+            <span>•</span>
+            DESIGNED & DEVELOPED BY IAN
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-header">
+            <h2>Selected Projects</h2>
+            <div class="project-count">01 — 09</div>
+        </div>
+
+        <div class="projects">
+
+            <a href="cy/" class="project-card">
+                <div class="card-top">
+                    <span class="number">01 / WEB APP</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Cy</h3>
+                <p>Application with home, login, and admin pages.</p>
+            </a>
+
+            <a href="e-commerce/" class="project-card">
+                <div class="card-top">
+                    <span class="number">02 / E-COMMERCE</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>E-commerce</h3>
+                <p>An online store project with shopping features.</p>
+            </a>
+
+            <a href="milktea%20shop/" class="project-card">
+                <div class="card-top">
+                    <span class="number">03 / BUSINESS</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Milktea Shop</h3>
+                <p>A digital storefront for a milk tea business.</p>
+            </a>
+
+            <a href="mountains/" class="project-card">
+                <div class="card-top">
+                    <span class="number">04 / WEBSITE</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Mountains</h3>
+                <p>A website inspired by nature and landscapes.</p>
+            </a>
+
+            <a href="patient%20tracker/" class="project-card">
+                <div class="card-top">
+                    <span class="number">05 / APPLICATION</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Patient Tracker</h3>
+                <p>A tool for managing and tracking patient records.</p>
+            </a>
+
+            <a href="profit/" class="project-card">
+                <div class="card-top">
+                    <span class="number">06 / FINANCE</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Profit</h3>
+                <p>A simple profit tracking and monitoring tool.</p>
+            </a>
+
+            <a href="animated%20gallery/" class="project-card">
+                <div class="card-top">
+                    <span class="number">07 / CREATIVE</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Animated Gallery</h3>
+                <p>An interactive gallery featuring animated visuals.</p>
+            </a>
+
+            <a href="proj%20portfolio/" class="project-card">
+                <div class="card-top">
+                    <span class="number">08 / PORTFOLIO</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Project Portfolio</h3>
+                <p>A personal portfolio website showcasing projects.</p>
+            </a>
+
+            <a href="resume/" class="project-card">
+                <div class="card-top">
+                    <span class="number">09 / PERSONAL</span>
+                    <span class="arrow">↗</span>
+                </div>
+                <h3>Resume</h3>
+                <p>A personal resume and professional profile.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div>© 2026 IANPDGS</div>
+    <div>BUILT WITH <span>♥</span> & CODE</div>
+    <div>ianpdgs.netlify.app</div>
+</footer>
+
 </body>
 </html>
