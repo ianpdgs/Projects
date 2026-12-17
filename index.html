@@ -4,31 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ianpdgs — Projects</title>
+<title>ianpdgs | Project Directory</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #0c0e12;
-    --card: #151920;
-    --line: #252b34;
-    --text: #f4f5f7;
-    --muted: #929ba9;
-    --accent: #8b9cff;
-    --accent2: #58dfc1;
+    --bg: #0d1016;
+    --panel: #151a23;
+    --border: #28303d;
+    --text: #f1f4f9;
+    --muted: #929cad;
+    --accent: #8ba4ff;
+    --green: #60dbb7;
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -36,315 +30,242 @@ body {
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
 }
-
-/* BACKGROUND EFFECT */
-
-body::before {
-    content: "";
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    top: -250px;
-    right: -180px;
-    background: radial-gradient(
-        circle,
-        rgba(105, 125, 255, .13),
-        transparent 70%
-    );
-    pointer-events: none;
-    z-index: -1;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    bottom: -300px;
-    left: -180px;
-    background: radial-gradient(
-        circle,
-        rgba(65, 220, 190, .09),
-        transparent 70%
-    );
-    pointer-events: none;
-    z-index: -1;
-}
-
-/* NAVIGATION */
 
 nav {
-    max-width: 1100px;
-    margin: auto;
-    padding: 28px 25px;
+    height: 75px;
+    border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding: 0 7%;
 }
 
 .logo {
-    font-size: 1.15rem;
+    font-size: 21px;
     font-weight: 800;
-    letter-spacing: -1px;
 }
 
 .logo span {
     color: var(--accent);
 }
 
-.nav-right {
-    font-family: 'DM Mono', monospace;
-    font-size: .72rem;
-    color: var(--muted);
-    letter-spacing: 1px;
+.nav-status {
+    color: var(--green);
+    font: 11px 'Space Mono', monospace;
 }
 
-/* MAIN */
-
-main {
+.container {
     max-width: 1100px;
     margin: auto;
-    padding: 85px 25px 70px;
+    padding: 75px 25px;
 }
 
-/* HERO */
-
-.hero {
-    margin-bottom: 75px;
-    animation: appear .8s ease both;
-}
-
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--accent2);
-    font-family: 'DM Mono', monospace;
-    font-size: .75rem;
+.tag {
+    color: var(--green);
+    font: 11px 'Space Mono', monospace;
     letter-spacing: 2px;
-    margin-bottom: 25px;
-}
-
-.dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent2);
-    box-shadow: 0 0 12px var(--accent2);
+    margin-bottom: 20px;
 }
 
 h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -2px;
-    max-width: 800px;
+    font-size: clamp(40px, 7vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    max-width: 750px;
 }
 
 h1 span {
     color: var(--accent);
-    font-style: italic;
 }
 
-.hero-description {
-    max-width: 530px;
-    margin-top: 25px;
+.description {
     color: var(--muted);
-    font-size: 1rem;
     line-height: 1.8;
+    margin-top: 20px;
+    max-width: 550px;
 }
 
-.hero-bottom {
-    margin-top: 35px;
+.stats {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'DM Mono', monospace;
-    font-size: .75rem;
+    gap: 35px;
+    margin: 35px 0 65px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+}
+
+.stat small {
     color: var(--muted);
+    font: 10px 'Space Mono', monospace;
 }
 
-.hero-bottom span {
-    color: var(--text);
-}
-
-/* SECTION HEADER */
-
-.section-header {
+.section-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
-.section-header h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
+.section-top h2 {
+    font-size: 20px;
 }
 
-.project-count {
-    font-family: 'DM Mono', monospace;
+.section-top small {
     color: var(--muted);
-    font-size: .75rem;
+    font: 11px 'Space Mono', monospace;
 }
 
-/* PROJECT GRID */
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
 
-.projects {
+.search {
+    flex: 1;
+    min-width: 200px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+}
+
+.search:focus {
+    border-color: var(--accent);
+}
+
+.filter {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.filter.active,
+.filter:hover {
+    background: #222b40;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 15px;
 }
 
-.project-card {
-    position: relative;
+.project {
     display: block;
+    position: relative;
     text-decoration: none;
     color: var(--text);
-    background: linear-gradient(
-        145deg,
-        #181d26,
-        #12161c
-    );
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 25px;
-    min-height: 170px;
-    overflow: hidden;
-    transition: .3s ease;
-    animation: appear .7s ease both;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    min-height: 185px;
+    transition: .25s ease;
 }
 
-.project-card::after {
-    content: "";
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    right: -80px;
-    bottom: -100px;
-    background: var(--accent);
-    filter: blur(65px);
-    opacity: 0;
-    transition: .3s ease;
-}
-
-.project-card:hover {
+.project:hover {
     transform: translateY(-5px);
-    border-color: rgba(139,156,255,.6);
-    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    border-color: var(--accent);
+    background: #1b2331;
 }
 
-.project-card:hover::after {
-    opacity: .25;
+.project:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-.card-top {
+.project-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     margin-bottom: 30px;
 }
 
 .number {
-    color: #727c8c;
-    font-family: 'DM Mono', monospace;
-    font-size: .72rem;
+    color: var(--muted);
+    font: 11px 'Space Mono', monospace;
 }
 
 .arrow {
-    color: var(--muted);
-    font-size: 1.15rem;
-    transition: .3s;
+    color: var(--green);
+    font-size: 20px;
 }
 
-.project-card:hover .arrow {
-    color: var(--accent2);
-    transform: translate(4px,-4px);
-}
-
-.project-card h3 {
-    font-size: 1.25rem;
+.project h3 {
+    font-size: 18px;
     margin-bottom: 8px;
-    font-weight: 600;
 }
 
-.project-card p {
-    font-size: .85rem;
-    line-height: 1.6;
+.project p {
     color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-/* FOOTER */
+.project-footer {
+    color: var(--accent);
+    font: 10px 'Space Mono', monospace;
+    margin-top: 17px;
+}
+
+.empty {
+    display: none;
+    color: var(--muted);
+    padding: 40px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
 
 footer {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px;
-    border-top: 1px solid rgba(255,255,255,.07);
+    border-top: 1px solid var(--border);
+    padding: 25px 7%;
     display: flex;
     justify-content: space-between;
     gap: 15px;
     flex-wrap: wrap;
     color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: .7rem;
+    font: 10px 'Space Mono', monospace;
 }
 
-footer span {
-    color: var(--accent);
-}
-
-/* ANIMATION */
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+@media(max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* RESPONSIVE */
-
-@media(max-width: 650px) {
-    main {
-        padding-top: 60px;
+@media(max-width: 520px) {
+    nav {
+        padding: 0 20px;
     }
 
-    .projects {
+    .container {
+        padding-top: 55px;
+    }
+
+    .grid {
         grid-template-columns: 1fr;
     }
 
+    .stats {
+        gap: 20px;
+    }
+
     h1 {
-        letter-spacing: -1px;
-    }
-
-    .hero {
-        margin-bottom: 55px;
-    }
-
-    .project-card {
-        min-height: 150px;
-    }
-
-    footer {
-        flex-direction: column;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
+        letter-spacing: -2px;
     }
 }
 </style>
@@ -354,139 +275,234 @@ footer span {
 
 <nav>
     <div class="logo">ianpdgs<span>.</span></div>
-    <div class="nav-right">PERSONAL PROJECT DIRECTORY</div>
+    <div class="nav-status">● ALL SYSTEMS READY</div>
 </nav>
 
-<main>
+<main class="container">
 
-    <section class="hero">
+    <div class="tag">/ PERSONAL PROJECT DIRECTORY</div>
 
-        <div class="eyebrow">
-            <span class="dot"></span>
-            DIGITAL SPACE / 2026
+    <h1>
+        Everything I've<br>
+        <span>created.</span>
+    </h1>
+
+    <p class="description">
+        Welcome to my digital workspace. Explore my websites,
+        applications, experiments, and other projects.
+        Everything is organized in one place.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="total">09</strong>
+            <small>PROJECTS</small>
         </div>
-
-        <h1>
-            A collection of<br>
-            things I've <span>built.</span>
-        </h1>
-
-        <p class="hero-description">
-            Welcome to my personal project space.
-            A collection of websites, applications,
-            experiments, and creative work — all
-            gathered in one place.
-        </p>
-
-        <div class="hero-bottom">
-            <span>09</span> PROJECTS
-            <span>•</span>
-            DESIGNED & DEVELOPED BY IAN
+        <div class="stat">
+            <strong>2026</strong>
+            <small>COLLECTION</small>
         </div>
-
-    </section>
+        <div class="stat">
+            <strong>01</strong>
+            <small>DIRECTORY</small>
+        </div>
+    </div>
 
     <section>
-
-        <div class="section-header">
-            <h2>Selected Projects</h2>
-            <div class="project-count">01 — 09</div>
+        <div class="section-top">
+            <h2>Explore Projects</h2>
+            <small id="resultCount">09 RESULTS</small>
         </div>
 
-        <div class="projects">
+        <div class="controls">
+            <input
+                type="search"
+                id="search"
+                class="search"
+                placeholder="Search projects..."
+                aria-label="Search projects"
+            >
 
-            <a href="cy/" class="project-card">
-                <div class="card-top">
-                    <span class="number">01 / WEB APP</span>
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="web">Websites</button>
+            <button class="filter" data-filter="app">Applications</button>
+            <button class="filter" data-filter="other">Others</button>
+        </div>
+
+        <div class="grid" id="projectGrid">
+
+            <!-- PROJECT 01 -->
+            <a href="./cy/" class="project" data-category="app" data-name="cy">
+                <div class="project-header">
+                    <span class="number">01 / APP</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Cy</h3>
                 <p>Application with home, login, and admin pages.</p>
+                <div class="project-footer">/cy/</div>
             </a>
 
-            <a href="e-commerce/" class="project-card">
-                <div class="card-top">
-                    <span class="number">02 / E-commerce</span>
+            <!-- PROJECT 02 -->
+            <a href="./e-commerce/" class="project" data-category="app" data-name="e-commerce ecommerce online store">
+                <div class="project-header">
+                    <span class="number">02 / E-COMMERCE</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>E-commerce</h3>
-                <p>An online store project with shopping features.</p>
+                <p>Online shopping and store project.</p>
+                <div class="project-footer">/e-commerce/</div>
             </a>
 
-            <a href="milktea%20shop/" class="project-card">
-                <div class="card-top">
-                    <span class="number">03 / BUSINESS</span>
+            <!-- PROJECT 03 -->
+            <a href="./milktea%20shop/" class="project" data-category="web" data-name="milktea shop milk tea">
+                <div class="project-header">
+                    <span class="number">03 / WEBSITE</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Milktea Shop</h3>
-                <p>A digital storefront for a milk tea business.</p>
+                <p>Digital storefront for a milk tea business.</p>
+                <div class="project-footer">/milktea shop/</div>
             </a>
 
-            <a href="mountains/" class="project-card">
-                <div class="card-top">
+            <!-- PROJECT 04 -->
+            <a href="./mountains/" class="project" data-category="web" data-name="mountains nature">
+                <div class="project-header">
                     <span class="number">04 / WEBSITE</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Mountains</h3>
                 <p>A website inspired by nature and landscapes.</p>
+                <div class="project-footer">/mountains/</div>
             </a>
 
-            <a href="patient%20tracker/" class="project-card">
-                <div class="card-top">
-                    <span class="number">05 / APPLICATION</span>
+            <!-- PROJECT 05 -->
+            <a href="./patient%20tracker/" class="project" data-category="app" data-name="patient tracker records">
+                <div class="project-header">
+                    <span class="number">05 / APP</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Patient Tracker</h3>
-                <p>A tool for managing and tracking patient records.</p>
+                <p>Patient record tracking and management.</p>
+                <div class="project-footer">/patient tracker/</div>
             </a>
 
-            <a href="profit/" class="project-card">
-                <div class="card-top">
-                    <span class="number">06 / FINANCE</span>
+            <!-- PROJECT 06 -->
+            <a href="./profit/" class="project" data-category="app" data-name="profit finance tracking">
+                <div class="project-header">
+                    <span class="number">06 / APP</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Profit</h3>
-                <p>A simple profit tracking and monitoring tool.</p>
+                <p>Profit tracking and monitoring tool.</p>
+                <div class="project-footer">/profit/</div>
             </a>
 
-            <a href="animated%20gallery/" class="project-card">
-                <div class="card-top">
-                    <span class="number">07 / animated gallery</span>
+            <!-- PROJECT 07 -->
+            <a href="./animated%20gallery/" class="project" data-category="other" data-name="animated gallery images">
+                <div class="project-header">
+                    <span class="number">07 / CREATIVE</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Animated Gallery</h3>
-                <p>An interactive gallery featuring animated visuals.</p>
+                <p>Interactive gallery with animated visuals.</p>
+                <div class="project-footer">/animated gallery/</div>
             </a>
 
-            <a href="proj%20portfolio/" class="project-card">
-                <div class="card-top">
-                    <span class="number">08 / PORTFOLIO</span>
+            <!-- PROJECT 08 -->
+            <a href="./proj%20portfolio/" class="project" data-category="web" data-name="project portfolio">
+                <div class="project-header">
+                    <span class="number">08 / WEBSITE</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Project Portfolio</h3>
-                <p>A personal portfolio website showcasing projects.</p>
+                <p>Portfolio website showcasing projects.</p>
+                <div class="project-footer">/proj portfolio/</div>
             </a>
 
-            <a href="resume/" class="project-card">
-                <div class="card-top">
+            <!-- PROJECT 09 -->
+            <a href="./resume/" class="project" data-category="other" data-name="resume cv personal">
+                <div class="project-header">
                     <span class="number">09 / PERSONAL</span>
                     <span class="arrow">↗</span>
                 </div>
                 <h3>Resume</h3>
-                <p>A personal resume and professional profile.</p>
+                <p>Personal resume and professional profile.</p>
+                <div class="project-footer">/resume/</div>
             </a>
 
         </div>
 
+        <div class="empty" id="empty">
+            No matching projects found.
+        </div>
     </section>
 
 </main>
 
 <footer>
-    <div>© 2026 IANPDGS</div>
-    <div>BUILT WITH <span>♥</span> & CODE</div>
-    <div>ianpdgs.netlify.app</div>
+    <span>© 2026 IANPDGS</span>
+    <span>MY DIGITAL SPACE</span>
+    <span>ianpdgs.netlify.app</span>
 </footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".project")];
+const buttons = [...document.querySelectorAll(".filter")];
+const empty = document.getElementById("empty");
+const resultCount = document.getElementById("resultCount");
+
+let activeCategory = "all";
+
+function updateProjects() {
+    const query = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const description = card.querySelector("p").textContent.toLowerCase();
+
+        const matchesSearch =
+            name.includes(query) ||
+            title.includes(query) ||
+            description.includes(query);
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            card.dataset.category === activeCategory;
+
+        const show = matchesSearch && matchesCategory;
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+    });
+
+    resultCount.textContent =
+        String(visible).padStart(2, "0") + " RESULTS";
+
+    empty.style.display = visible === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", updateProjects);
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        buttons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        activeCategory = button.dataset.filter;
+
+        updateProjects();
+    });
+});
+
+document.getElementById("total").textContent =
+    String(cards.length).padStart(2, "0");
+
+updateProjects();
+</script>
 
 </body>
 </html>
