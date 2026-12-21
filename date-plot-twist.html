@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Date With a Plot Twist</title>
-<meta name="claude:search" content="A playful date invitation where a visitor answers, picks a plan and gets a surprise plot twist. Styled as a movie ticket, with a runaway No button and confetti.">
+<title>A Letter With Roses</title>
+<meta name="claude:search" content="A playful date invitation where a visitor answers, picks a plan and gets a surprise plot twist. A candlelit love letter with a sealed envelope, falling petals, blooming flowers, a runaway No button and sweet surprises.">
 <style>
 :root{color-scheme:light;box-sizing:border-box;--bg:#3b2a7a;--paper:#fff0f3;--ink:#24164a;--pop:#ffb627;--rose:#d92f63;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -32,14 +32,44 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{width:100%;font-weight:bold}
 .bit{position:fixed;top:-20px;width:9px;height:14px;animation:fall 2.8s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.bit{display:none}#no{transition:none}}
+
+:root{color-scheme:dark;--bg:#0f2a3d;--paper:#fbf6ee;--ink:#27384a;--pop:#b8405e;--rose:#b8405e}
+:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#0f2a3d;--paper:#fbf6ee;--ink:#27384a;--rose:#b8405e}
+html,body{height:auto;min-height:100%}
+body{background:linear-gradient(#0b1c33,#1f4e5a) fixed;font-family:Georgia,serif;flex-direction:column;align-items:center}
+#moon{width:74px;height:74px;border-radius:50%;box-shadow:-18px 12px 0 0 #ffe9a8;margin:0 0 6px 30px;flex:none}
+main{color-scheme:light;margin:0 auto;border-radius:200px 200px 14px 14px;padding-top:34px;border:1px solid #d9b877;outline:6px solid var(--paper);outline-offset:-1px}
+header{display:none}
+h1{font-weight:normal}
+button{font-family:Georgia,serif}
+button.main{color:#fff}
+#garden{min-height:64px;font-size:2.2rem;text-align:center;margin-top:18px;max-width:440px}
+#garden span{display:inline-block;animation:grow 1s ease-out both}
+@keyframes grow{from{transform:scale(0) translateY(30px)}}
+@media(prefers-reduced-motion:reduce){#garden span{animation:none}}
+
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#3d0a1f;--paper:#fff7f2;--ink:#5a1a30;--pop:#a8123e;--rose:#a8123e}
+body{background:radial-gradient(circle at 50% 20%,#8a1c45,#2a0614 75%) fixed}
+#moon{width:auto;height:auto;box-shadow:none;margin:0 0 8px;font-size:2.6rem;animation:beat 1.6s ease-in-out infinite}
+main{border-radius:24px;border:2px solid #d9a06b;outline:8px solid var(--paper);padding-top:6px}
+h1{font-style:italic}
+#cover{position:fixed;inset:0;z-index:20;background:#3d0a1f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff7f2;font:italic 1.3rem Georgia,serif}
+#cover[hidden]{display:none}
+#seal{width:min(280px,80vw);height:180px;margin:20px;border:0;border-radius:10px;font-size:3rem;cursor:pointer;background:linear-gradient(160deg,transparent 49.5%,#e9c9b8 50%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.5%,#e9c9b8 50%) right/50% 100% no-repeat,#fff1e8;box-shadow:0 0 50px #ff9ab566}
+.petal{position:fixed;top:-30px;pointer-events:none;animation:drop linear infinite;opacity:.8}
+@keyframes drop{to{transform:translate(60px,115vh) rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}#moon{animation:none}}
 </style>
 </head>
 <body>
+<div id="cover">A letter is waiting for you<button id="seal" aria-label="Open the letter">❤️</button>Tap to open</div>
+<div id="moon" aria-hidden="true">🕯️❤️🕯️</div>
 <main>
 <header>Admit two. One night only.</header>
 
 <section id="s1">
-  <h1>Someone has a question for you</h1>
+  <h1>A little letter, just for you</h1>
   <input id="from" placeholder="Your name (who’s asking)" maxlength="30">
   <input id="to" placeholder="Their name (who’s being asked)" maxlength="30">
   <button class="main" id="start">Create the invitation</button>
@@ -81,6 +111,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{width:100%;font-weight:bold}
 </section>
 
 </main>
+<div id="garden" aria-hidden="true"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -181,6 +212,40 @@ function reset(){
   show(1);
 }
 $('restart').onclick = reset;
+</script>
+<script>
+function bloom(flowers){
+  for(const f of flowers){
+    const e = document.createElement('span');
+    e.textContent = f;
+    e.style.animationDelay = Math.random()*.6 + 's';
+    $('garden').appendChild(e);
+  }
+}
+twists = () => [
+  `${me} rehearsed asking you many times, then built a website instead.`,
+  `${me} was nervous you would never open this. You just made their whole week.`,
+  `The flowers below grew because you said yes, ${you}.`,
+  `This is not just about one dinner. ${me} would really like to know you better.`,
+  `${me} has one question saved for the date: what makes you happiest?`
+];
+$('yes').addEventListener('click', () => bloom(['🌷','🌸','🌹']));
+$('lock').addEventListener('click', () => { if(!$('s4').hidden) bloom(['🌻','🌼']); });
+$('reveal').addEventListener('click', () => bloom(['💐','🦋']));
+$('restart').addEventListener('click', () => $('garden').textContent = '');
+</script>
+<script>
+$('seal').onclick = () => { $('cover').hidden = true; };
+for(let i = 0; i < 14; i++){
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.setAttribute('aria-hidden','true');
+  p.textContent = i % 4 ? '🌸' : '🌹';
+  p.style.left = Math.random()*95 + 'vw';
+  p.style.animationDuration = 7 + Math.random()*7 + 's';
+  p.style.animationDelay = -Math.random()*10 + 's';
+  document.body.appendChild(p);
+}
 </script>
 </body>
 </html>
