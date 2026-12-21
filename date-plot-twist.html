@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Date With a Plot Twist</title>
+<meta name="claude:search" content="A playful date invitation where a visitor answers, picks a plan and gets a surprise plot twist. Styled as a movie ticket, with a runaway No button and confetti.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;--bg:#3b2a7a;--paper:#fff0f3;--ink:#24164a;--pop:#ffb627;--rose:#d92f63;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#150f30;--paper:#2b2150;--ink:#fbeefa;--rose:#ff6b96}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#150f30;--paper:#2b2150;--ink:#fbeefa;--rose:#ff6b96}
+*{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",system-ui,sans-serif;display:flex;padding:16px;overflow-x:hidden}
+main{margin:auto;width:100%;max-width:440px;background:var(--paper);border-radius:18px;text-align:center}
+header{padding:14px;border-bottom:3px dashed var(--bg);position:relative;font-weight:bold}
+header::before,header::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+header::before{left:-13px}header::after{right:-13px}
+section{padding:30px 24px}
+h1{font:italic bold clamp(1.7rem,8vw,2.4rem)/1.15 Georgia,serif;margin:0 0 12px}
+input{width:100%;font:inherit;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:10px;background:transparent;color:inherit}
+button{font:bold 1rem "Trebuchet MS",sans-serif;padding:12px 20px;margin:6px;border:2px solid var(--ink);border-radius:40px;background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--pop);border-color:var(--pop);color:#24164a}
+button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:var(--paper)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#no{transition:left .15s,top .15s;touch-action:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{width:100%;font-weight:bold}
+.big{font-size:3.5rem;line-height:1}
+#twist{font-size:1.15rem;border:3px dashed var(--rose);border-radius:12px;padding:16px}
+#msg{min-height:1.5em;color:var(--rose);margin:8px 0}
+.bit{position:fixed;top:-20px;width:9px;height:14px;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}#no{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>Admit two. One night only.</header>
+
+<section id="s1">
+  <h1>Someone has a question for you</h1>
+  <input id="from" placeholder="Your name (who’s asking)" maxlength="30">
+  <input id="to" placeholder="Their name (who’s being asked)" maxlength="30">
+  <button class="main" id="start">Create the invitation</button>
+  <p id="err" role="alert"></p>
+</section>
+
+<section id="s2" hidden>
+  <div class="big" aria-hidden="true">💐</div>
+  <h1 id="ask"></h1>
+  <button class="main" id="yes">Yes, I’d love to</button>
+  <button id="no">No</button>
+  <p id="msg" aria-live="polite"></p>
+</section>
+
+<section id="s3" hidden>
+  <h1>Great! Plan our night</h1>
+  <fieldset data-key="food"><legend>What are we eating?</legend>
+    <button>Ramen</button><button>Pizza</button><button>Street food</button><button>Samgyupsal</button></fieldset>
+  <fieldset data-key="fun"><legend>And after?</legend>
+    <button>Movie</button><button>Night walk</button><button>Karaoke</button><button>Arcade</button></fieldset>
+  <label>When?<input type="datetime-local" id="when"></label>
+  <button class="main" id="lock">Lock in the date</button>
+  <p id="err2" role="alert"></p>
+</section>
+
+<section id="s4" hidden>
+  <h1>It’s a date!</h1>
+  <p id="plan"></p>
+  <button class="main" id="reveal">Open the sealed envelope 💌</button>
+</section>
+
+<section id="s5" hidden>
+  <h1>Plot twist!</h1>
+  <p id="twist"></p>
+  <button class="main" id="copy">Copy our ticket</button>
+  <button id="again">Another twist</button>
+  <button id="restart">Start over</button>
+  <p id="copied" aria-live="polite"></p>
+</section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let me, you, picks = {}, tries = 0, last = -1;
+
+function show(n){
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== 's' + n);
+}
+function confetti(){
+  for(let i = 0; i < 70; i++){
+    const b = document.createElement('i');
+    b.className = 'bit';
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.background = ['#ffb627','#ff6b96','#7ee0c3','#fff'][i % 4];
+    b.style.animationDelay = Math.random() + 's';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 4000);
+  }
+}
+
+$('start').onclick = () => {
+  me = $('from').value.trim(); you = $('to').value.trim();
+  if(!me || !you){ $('err').textContent = 'Please fill in both names.'; return; }
+  $('err').textContent = '';
+  $('ask').textContent = `${you}, will you go on a date with ${me}?`;
+  show(2);
+};
+
+const lines = ['Are you sure?','The button is shy.','I practiced asking this!','There will be dessert…','Nice try!'];
+function dodge(e){
+  if(e) e.preventDefault();
+  const no = $('no');
+  $('msg').textContent = lines[tries++ % lines.length];
+  const maxX = document.documentElement.clientWidth - no.offsetWidth - 24;
+  const maxY = window.innerHeight - no.offsetHeight - 80;
+  no.style.position = 'fixed';
+  no.style.margin = '0';
+  no.style.left = 12 + Math.random() * Math.max(0, maxX) + 'px';
+  no.style.top = 40 + Math.random() * Math.max(0, maxY) + 'px';
+  $('yes').style.fontSize = Math.min(1 + tries * .08, 1.7) + 'rem';
+}
+$('no').onpointerenter = dodge;
+$('no').onpointerdown = dodge;
+$('no').onclick = e => { if(e.detail === 0) dodge(); };
+$('yes').onclick = () => { confetti(); show(3); };
+
+document.querySelectorAll('fieldset button').forEach(btn => {
+  btn.setAttribute('aria-pressed','false');
+  btn.onclick = () => {
+    const set = btn.closest('fieldset');
+    set.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    picks[set.dataset.key] = btn.textContent;
+  };
+});
+
+$('lock').onclick = () => {
+  const when = $('when').value;
+  if(!picks.food || !picks.fun || !when){ $('err2').textContent = 'Pick food, an activity, and a time.'; return; }
+  if(new Date(when) < new Date()){ $('err2').textContent = 'Choose a time in the future.'; return; }
+  $('err2').textContent = '';
+  picks.when = new Date(when).toLocaleString([], {dateStyle:'full', timeStyle:'short'});
+  $('plan').textContent = `${picks.food}, then ${picks.fun.toLowerCase()}. ${picks.when}.`;
+  show(4);
+};
+
+function twists(){
+  return [
+    `${me} already bought the flowers before you said yes. Very confident.`,
+    `${me} has liked you for a while. This website was the only brave way to say it.`,
+    `The dessert is on ${you}. You clicked yes, so it’s legally sweet.`,
+    `This is actually date number one of two. The second one is your choice.`,
+    `There is a dress code: wear the thing that makes you feel most like you. ${me} will try to match.`
+  ];
+}
+function twist(){
+  const list = twists();
+  let i;
+  do { i = Math.floor(Math.random() * list.length); } while(i === last);
+  last = i;
+  $('twist').textContent = list[i];
+  $('copied').textContent = '';
+  confetti();
+}
+$('reveal').onclick = () => { show(5); twist(); };
+$('again').onclick = twist;
+
+$('copy').onclick = async () => {
+  const text = `🎟️ ${me} + ${you}\n${picks.food}, then ${picks.fun}\n${picks.when}\nPlot twist: ${$('twist').textContent}`;
+  try { await navigator.clipboard.writeText(text); $('copied').textContent = 'Copied. Now send it!'; }
+  catch(e){ $('copied').textContent = text; }
+};
+
+function reset(){
+  tries = 0; picks = {}; last = -1;
+  $('msg').textContent = ''; $('no').removeAttribute('style'); $('yes').style.fontSize = '';
+  document.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed','false'));
+  $('when').value = '';
+  show(1);
+}
+$('restart').onclick = reset;
+</script>
+</body>
+</html>
