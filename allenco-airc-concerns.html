@@ -25,7 +25,26 @@ p{white-space:pre-wrap;overflow-wrap:anywhere}
 </head>
 <body>
 <header><h1>ALLENCO (AIRC)</h1><button id="nav" hidden>Home</button></header>
-<main id="app"></main>
+<main id="app">
+  <form name="airc-concerns"
+      method="POST"
+      data-netlify="true"
+      netlify
+      hidden>
+
+  <input type="hidden" name="form-name"
+         value="airc-concerns">
+
+  <input name="name">
+  <input name="empId">
+  <input name="dept">
+  <input name="position">
+  <input name="email">
+  <input name="phone">
+  <input name="category">
+  <textarea name="details"></textarea>
+</form>
+</main>
 <script>
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -53,7 +72,69 @@ function formView() {
     ${field('category', 'Category')}
     <label for="details">Your concern</label><textarea id="details" name="details" rows="5" required></textarea>
     <button>Send</button></form><p class="msg" role="status"></p></section>`;
-  $('#f').onsubmit = e => {
+
+async function formView() {
+  app.innerHTML = `<section><h2>Send your concern</h2>
+    <form id="f">
+      ${FIELDS.map(f => field(...f)).join('')}
+      ${field('category', 'Category')}
+      <label for="details">Your concern</label>
+      <textarea id="details" name="details" rows="5" required></textarea>
+      <button id="sendBtn" type="submit">Send</button>
+    </form>
+    <p class="msg" role="status"></p>
+  </section>`;
+
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+
+    const form = e.target;
+    const v = data(form);
+    const btn = $('#sendBtn');
+
+    if (Object.values(v).some(x => !x))
+      return say('Fill in every field.');
+
+    if (!/^[^\s@]+@gmail\.com$/i.test(v.email))
+      return say('Enter a valid Gmail address.');
+
+    if (!/^(09|\+639)\d{9}$/.test(v.phone))
+      return say('Enter a valid mobile number.');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const body = new URLSearchParams(
+        new FormData(form)
+      );
+
+      body.append('form-name', 'airc-concerns');
+
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: {
+          'Content-Type':
+            'application/x-www-form-urlencoded'
+        },
+        body: body.toString()
+      });
+
+      if (!response.ok)
+        throw new Error('Submission failed');
+
+      form.reset();
+      say('Your concern was successfully submitted!');
+
+    } catch (error) {
+      say('Unable to submit. Please check your internet and try again.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send';
+    }
+  };
+}
+
     e.preventDefault();
     const v = data(e.target);
     if (Object.values(v).some(x => !x)) return say('Fill in every field.');
@@ -64,7 +145,7 @@ function formView() {
     e.target.reset();
     say('Your details and concern were sent.');
   };
-}
+
 
 function loginView() {
   app.innerHTML = `<section><h2>Admin login</h2><p>For authorized admin only. Employees cannot open this page.</p><form id="f">${field('user', 'Admin username')}${field('pass', 'Password', 'password')}
