@@ -1,0 +1,51 @@
+ALLENCO (AIRC) EMPLOYEE CONCERNS - SETUP
+
+FILES (keep them in the same folder)
+  index.html  page structure
+  style.css   design
+  app.js      all functions + your Firebase settings (top of the file)
+
+TEST FIRST (demo mode)
+  Open index.html in Chrome. An orange bar means demo mode.
+  Demo admin login: admin@demo.com / Admin@123
+  Demo data stays on that one device only.
+
+GO LIVE (so employees' answers reach your admin)
+1. console.firebase.google.com > Add project (free plan is fine).
+2. Project settings > Your apps > Web (</>) > register app.
+   Copy apiKey, authDomain, projectId, appId into firebaseConfig in app.js.
+3. Build > Firestore Database > Create database.
+4. Build > Authentication > Get started > Sign-in method > turn on Email/Password.
+   Users tab > Add user: your admin email + password. This is the ONLY admin login.
+5. Firestore Database > Rules tab > paste the rules below (change YOUR_ADMIN_EMAIL)
+   > Publish.
+6. Netlify > Add new site > Deploy manually > drag the whole folder in.
+   Send the link to employees.
+7. Netlify/Firebase: Authentication > Settings > Authorized domains > add your
+   Netlify domain (for example yoursite.netlify.app).
+
+HOW ACCESS WORKS
+  Employees: can only send a concern. They cannot read anything.
+  Admin: the admin page needs the admin email + password. The rules below also
+  refuse every other account, so employees cannot open the data even by trying.
+
+FIRESTORE RULES
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /concerns/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','empId','dept','position','email','phone','category','details','date','status','deleted','createdAt'])
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.deleted == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.details is string
+        && request.resource.data.details.size() < 3000;
+      allow read, update, delete: if request.auth != null
+        && request.auth.token.email == 'YOUR_ADMIN_EMAIL';
+    }
+  }
+}
+
+NOTE
+  Employee names, Gmail and phone numbers are stored in your Firebase project.
+  Keep the admin password private and share it with as few people as possible.
