@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLENCO (AIRC) Employee Concerns</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--text:#172b3a;--line:#c9d4dc;--brand:#0b4f6c;--on:#fff;--accent:#f2a900}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a22;--card:#172733;--text:#e6eef3;--line:#34495a;--brand:#5fb4d6;--on:#08212d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--brand);color:var(--on);border-bottom:6px solid var(--accent);padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:1.4rem}
+main{max-width:760px;margin:auto;padding:16px}
+section,article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px}
+label{display:block;margin-top:10px;font-weight:600}
+input,select,textarea{width:100%;padding:9px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:4px}
+button{margin-top:12px;padding:9px 16px;font:inherit;font-weight:600;border:2px solid var(--brand);border-radius:4px;background:var(--brand);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--brand)}
+header button{margin:0;background:var(--accent);border-color:var(--accent);color:#172b3a}
+.msg{min-height:1.5em;font-weight:600}
+.status{float:right;border-left:4px solid var(--accent);padding-left:8px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><h1>ALLENCO (AIRC)</h1><button id="nav" hidden>Home</button></header>
+<main id="app"></main>
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const load = () => { try { return JSON.parse(localStorage.getItem('airc_concerns')) ?? []; } catch { return []; } };
+const save = v => { try { localStorage.setItem('airc_concerns', JSON.stringify(v)); return true; } catch { return false; } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const STATUSES = ['Pending', 'In progress', 'Resolved'];
+const FIELDS = [['name', 'Full name'], ['empId', 'Employee ID'], ['dept', 'Department'], ['position', 'Position'], ['email', 'Gmail address', 'email'], ['phone', 'Contact number (09XXXXXXXXX)', 'tel']];
+let view = 'home', query = '', tab = 'main';
+
+const field = (n, l, t = 'text') => `<label for="${n}">${l}</label><input id="${n}" name="${n}" type="${t}" required>`;
+const options = (list, chosen) => list.map(o => `<option ${o === chosen ? 'selected' : ''}>${o}</option>`).join('');
+const data = f => Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v.trim()]));
+const say = t => $('.msg').textContent = t;
+
+function homeView() {
+  app.innerHTML = `<section><h2>Welcome. Who are you?</h2>
+    <button data-go="form">Employee</button> <button class="alt" data-go="login">Admin</button></section>`;
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+}
+
+function formView() {
+  app.innerHTML = `<section><h2>Send your concern</h2><form id="f">
+    ${FIELDS.map(f => field(...f)).join('')}
+    ${field('category', 'Category')}
+    <label for="details">Your concern</label><textarea id="details" name="details" rows="5" required></textarea>
+    <button>Send</button></form><p class="msg" role="status"></p></section>`;
+  $('#f').onsubmit = e => {
+    e.preventDefault();
+    const v = data(e.target);
+    if (Object.values(v).some(x => !x)) return say('Fill in every field.');
+    if (!/^[^\s@]+@gmail\.com$/i.test(v.email)) return say('Enter a valid Gmail address (name@gmail.com).');
+    if (!/^(09|\+639)\d{9}$/.test(v.phone)) return say('Enter a valid mobile number, such as 09171234567.');
+    const ok = save([{ ...v, key: Date.now(), date: new Date().toLocaleString(), status: 'Pending' }, ...load()]);
+    if (!ok) return say('Not sent. This browser could not save it.');
+    e.target.reset();
+    say('Your details and concern were sent.');
+  };
+}
+
+function loginView() {
+  app.innerHTML = `<section><h2>Admin login</h2><p>For authorized admin only. Employees cannot open this page.</p><form id="f">${field('user', 'Admin username')}${field('pass', 'Password', 'password')}
+    <button>Log in</button></form><p class="msg" role="alert"></p></section>`;
+  $('#f').onsubmit = e => {
+    e.preventDefault();
+    const v = data(e.target);
+    if (v.user !== 'admin' || v.pass !== 'Admin@123') return say('Access denied. For admin only.');
+    show('admin');
+  };
+}
+
+function adminView() {
+  const all = load(), live = all.filter(c => !c.deleted), bin = all.filter(c => c.deleted);
+  const open = live.filter(c => c.status !== 'Resolved'), done = live.filter(c => c.status === 'Resolved');
+  const card = c => `<article><strong>${esc(c.category)}</strong><br><small>${esc(c.date)}</small>
+    <p>${FIELDS.map(([n, l]) => `${l.split(' (')[0]}: ${esc(c[n] || 'Not provided')}`).join('\n')}</p>
+    <p><strong>Concern:</strong> ${esc(c.details)}</p>
+    ${c.deleted ? `<button data-restore="${c.key}">Restore</button></article>` : `<label>Status<select data-status="${c.key}">${options(STATUSES, c.status)}</select></label>
+    ${c.email ? `<p><a style="color:inherit" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent('Re: ' + c.category + ' concern')}">Reply by Gmail</a></p>` : ''}
+    <button class="alt" data-del="${c.key}">Delete</button></article>`}`;
+  app.innerHTML = `<p><button data-tab="main">Concerns (${live.length})</button> <button data-tab="trash">Deleted concerns (${bin.length})</button></p>
+    <div data-panel="main"><h2>Open concerns (${open.length})</h2>
+    ${open.map(card).join('') || '<p>No open concerns.</p>'}
+    <h2>Resolved concerns (${done.length})</h2>
+    <label for="search">Search by name or concern</label><input id="search" type="search">
+    <p id="none" role="status"></p>
+    <div id="done">${done.map(card).join('')}</div>
+    </div><div data-panel="trash"><h2>Deleted concerns (${bin.length})</h2>
+    <label for="binq">Search by name, Gmail or contact number</label><input id="binq" type="search">
+    <p id="binnone" role="status"></p>
+    <div id="bin">${bin.map(card).join('')}</div></div>`;
+  const showTab = () => {
+    app.querySelectorAll('[data-panel]').forEach(el => el.hidden = el.dataset.panel !== tab);
+    app.querySelectorAll('[data-tab]').forEach(b => { b.className = b.dataset.tab === tab ? '' : 'alt'; b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+  };
+  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; showTab(); });
+  showTab();
+  const searchBin = () => {
+    const q = $('#binq').value.trim().toLowerCase();
+    let found = 0;
+    [...$('#bin').children].forEach((el, i) => {
+      const c = bin[i];
+      el.hidden = ![c.name, c.email, c.phone].join(' ').toLowerCase().includes(q);
+      if (!el.hidden) found++;
+    });
+    $('#binnone').textContent = found ? '' : bin.length ? 'No match. Try another name, Gmail or number.' : 'No deleted concerns.';
+  };
+  $('#binq').oninput = searchBin;
+  searchBin();
+  app.querySelectorAll('[data-restore]').forEach(b => b.onclick = () => {
+    save(load().map(c => c.key == b.dataset.restore ? { ...c, deleted: false } : c));
+    adminView();
+  });
+  const search = () => {
+    const q = $('#search').value.trim().toLowerCase();
+    let found = 0;
+    [...$('#done').children].forEach((el, i) => {
+      const c = done[i];
+      el.hidden = ![c.name, c.category, c.details].join(' ').toLowerCase().includes(q);
+      if (!el.hidden) found++;
+    });
+    $('#none').textContent = found ? '' : done.length ? 'No match. Try another name or word.' : 'No resolved concerns yet.';
+  };
+  $('#search').value = query;
+  $('#search').oninput = () => { query = $('#search').value; search(); };
+  search();
+  app.querySelectorAll('[data-status]').forEach(el => el.onchange = () => {
+    save(load().map(c => c.key == el.dataset.status ? { ...c, status: el.value } : c));
+    adminView();
+  });
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if (b.textContent !== 'Confirm delete') return b.textContent = 'Confirm delete';
+    save(load().map(c => c.key == b.dataset.del ? { ...c, deleted: true } : c));
+    adminView();
+  });
+}
+
+function show(next) {
+  view = next;
+  $('#nav').hidden = view === 'home';
+  $('#nav').textContent = view === 'admin' ? 'Log out' : 'Home';
+  ({ home: homeView, form: formView, login: loginView, admin: adminView })[view]();
+}
+$('#nav').onclick = () => show('home');
+show('home');
+</script>
+</body>
+</html>
